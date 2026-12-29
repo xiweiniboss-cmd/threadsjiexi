@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html data-holiday="2026" lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Threads解析下载</title>
+<meta name="description" content="粘贴 Threads 帖子链接，预览并下载公开的视频、单图和轮播图。">
+<meta name="theme-color" content="#f4eedc">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e452b'/%3E%3Cpath d='M14 24V14h10M40 14h10v10M50 40v10H40M24 50H14V40' fill='none' stroke='%23fbf7eb' stroke-width='4'/%3E%3Cpath d='M27 22v20l16-10z' fill='%23fbf7eb'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Threads解析下载">
+<meta property="og:title" content="Threads解析下载">
+<meta property="og:description" content="粘贴 Threads 帖子链接，预览并下载公开的视频、单图和轮播图。">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Threads解析下载">
+<meta name="twitter:description" content="粘贴 Threads 帖子链接，预览并下载公开的视频、单图和轮播图。">
+<link rel="stylesheet" href="jiexi.css?v=clean2">
+<link rel="stylesheet" href="/skins.css?v=settings1">
+<link rel="stylesheet" href="/coast.css?v=layout3">
+<script src="/skins.js?v=perf2-holiday7-pixel2-rossi2"></script>
+<script defer src="/video-save.js?v=12"></script>
+<script defer fetchpriority="high" data-coast-placeholder="粘贴Threads链接或分享文字…" src="/coast.js?v=layout2"></script>
+<script type="module" src="/app.js?v=save10"></script>
+<link rel="modulepreload" href="/link.js">
+<link rel="modulepreload" href="/download.js?v=save9">
+<link rel="modulepreload" href="/verification.js">
+<script defer fetchpriority="low" src="/snow.js?v=3"></script>
+<link rel="stylesheet" href="/intro/story.css">
+<script defer src="/intro/story.js"></script>
+<link rel="stylesheet" href="/jx-motion.css?v=4">
+<script defer src="/jx-motion.js?v=3"></script>
+</head>
+<body>
+<div id="holiday-slot"></div>
+  <div class="coast-only coast-scene">
+    <header class="topbar">
+      <img class="coast-only coast-logo" width="40" height="40" aria-hidden="true" alt="" src="/threads-logo.svg">
+      <div>
+        <div class="brand-name">Threads</div>
+      </div>
+      <nav class="coast-only coast-nav" aria-label="快捷操作">
+        <button type="button" id="coastSkins" aria-label="切换皮肤" aria-controls="skins">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
+            <path fill="#ffdb72" d="M8 3a4 4 0 0 0 8 0l6 3-2 6-3-1v10H7V11l-3 1-2-6Z"/>
+            <path d="M10 14h4" stroke-width="2.5"/>
+          </svg>
+          <span>切换皮肤</span><small>换肤</small>
+        </button>
+        <button type="button" id="coastChat" aria-label="在线对话" aria-haspopup="dialog" aria-controls="clChatWrap">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
+            <path fill="#ffbdc0" d="M21.5 11.5a9.5 8.5 0 0 1-9.5 8.5q-2 0-4-.8L3 21l1.4-5A9.5 8.5 0 1 1 21.5 11.5Z"/>
+            <path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/>
+          </svg>
+          <span>在线对话</span><small>对话</small>
+        </button>
+      </nav>
+    </header>
+
+    <div class="coast-main">
+      <section class="hero coast-hero">
+        <h1><span class="coast-only coast-title long-name"><span class="platform">Threads<svg aria-hidden="true" viewBox="0 0 100 80"><path d="M6 49Q11 0 20 2Q28 1 13 50ZM33 53Q68 6 72 18Q77 23 39 59ZM49 70Q99 47 96 65Q95 70 50 78Z"/></svg></span><br>图文解析</span></h1>
+        <p class="coast-only coast-sub"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m3.5 18 5-5 3 3 4.5-5 5 5"/></svg>多图预览<i></i><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg>Reels<i></i><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>逐项下载</p>
+      </section>
+
+      <div class="card jx-work work-card">
+        <div class="coast-only" data-coast-head>
+        <!-- shared coast label -->
+        <div class="coast-label">
+          <label class="link-label" for="urlInput"><span class="coast-only"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1-3 3a4.3 4.3 0 0 0 6 6l3-3m-4-8 3-3a4.3 4.3 0 0 1 6 6l-3 3"/></svg></span>作品分享链接</label>
+          <button class="coast-only" id="coastHelp" type="button" aria-controls="coastGuide" aria-expanded="false">如何复制链接<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.5-1.5 2.5m0 3v.1"/></svg></button>
+        </div>
+        <p id="coastGuide" class="coast-only" hidden>打开作品，点击分享按钮，选择「复制链接」，再回到这里粘贴。也可以直接复制浏览器地址栏中的链接。</p>
+        <!-- end shared coast label -->
+        <div class="input-shell">
+          <textarea id="urlInput" maxlength="4096" placeholder="粘贴 Threads 分享链接（threads.com / threads.net），或整段分享文字" class="coast-entry"></textarea>
+          <div class="input-tools"><button type="button" class="btn ghost" id="clearBtn">清空</button><button type="button" class="btn ghost" id="pasteBtn">粘贴</button></div>
+        </div>
+        </div>
+        <button type="button" class="btn coast-go" id="parseBtn" disabled aria-live="polite">开始解析</button>
+        <label class="jx-input-label" for="urlInput">分享文字或链接</label>
+        <div class="jx-field">
+          <template data-coast-home="input"></template>
+          <div class="jx-field-tools">
+            <template data-coast-home="paste"></template>
+            <template data-coast-home="clear"></template>
+          </div>
+        </div>
+        <template data-coast-home="parse"></template>
+        <div id="tsParseWidget"></div>
+        <div class="verification-help" id="verificationHelp" hidden>
+          <span id="verificationMessage" role="status"></span>
+          <button type="button" id="retryVerification">重新验证</button>
+        </div>
+        <div class="err" role="alert" id="errorMsg"></div>
+        <p class="hint">请仅保存你自己的作品，或已获授权保存的内容。<br>解析时仅将作品链接提交给 RedFox。</p>
+        <div class="coast-only coast-stats"><p class="jx-count">本站已解析 <b id="parseCount">-</b> 次</p><p class="jx-quota">今日剩余 <b id="quotaCount">-</b> 次</p></div>
+      </div>
+    </div>
+  </div>
+
+<div class="jx-wrap">
+  <header class="jx-top">
+    <img class="jx-mark jx-app-logo" width="34" height="34" aria-hidden="true" alt="" src="/threads-logo.svg">
+    <div class="jx-brand">
+      <div class="jx-brand-name">ins解析下载</div>
+      <div class="jx-brand-sub">Threads</div>
+    </div>
+    <template data-coast-home="quota"></template>
+  </header>
+
+  <section class="jx-hero">
+    <div class="jx-lead">
+      <div class="jx-copy">
+        <h1>保存 Threads<br>视频和图片</h1>
+        <p class="jx-sub">粘贴公开帖子或 Reels 链接，预览并下载视频或图片。</p>
+        <template data-coast-home="count"></template>
+      </div>
+
+      <template data-coast-home="work"></template>
+    </div>
+
+    <aside class="jx-moment" aria-label="作品预览">
+      <div class="jx-strip">
+        <div class="jx-frame">
+          <div class="jx-still">
+            <span class="jx-crops"></span>
+            <div class="jx-still-core">
+              <div class="jx-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.2v9.6l8.4-4.8L9 7.2z" fill="currentColor"/></svg></div>
+              <p class="jx-guide">解析后在这里预览</p>
+            </div>
+            <div class="jx-pills"><span>9:16</span><span>Reels</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="result" hidden>
+        <p id="caption"></p>
+        <div class="pager" hidden>
+          <button class="btn ghost" id="prev">上一项</button><span id="page"></span><button class="btn ghost" id="next">下一项</button>
+        </div>
+        <button class="btn" id="dlBtn" type="button">下载</button>
+        <div class="jx-track" id="downloadTrack" hidden><div id="downloadFill" class="jx-fill" role="progressbar" aria-label="下载进度"></div></div>
+        <p class="hint" id="dlStatus" role="status"></p>
+        <a id="manualDownload" download hidden>用浏览器下载</a>
+        <a id="original" target="_blank" rel="noopener noreferrer">打开原文件</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="ins-info" aria-label="隐私和本机历史">
+    <p>用于防滥用的计数使用 IP 摘要。若启用解析日志，本站会记录去除跟踪参数的作品链接、IP 和解析结果，保留 30 天。
+      <button type="button" id="rightsComplaint">版权投诉</button>
+    </p>
+    <details id="historyPanel">
+      <summary>本机历史</summary>
+      <label><input type="checkbox" id="rememberLinks"> 仅在此设备保存最近 10 条作品链接</label>
+      <ul id="localHistory"></ul>
+      <button type="button" id="clearHistory">清空历史</button>
+      <span role="status" id="historyNote"></span>
+    </details>
+  </section>
+
+  <section id="jxStory" aria-labelledby="storyTitle" aria-roledescription="轮播">
+    <h2 id="storyTitle">用了这么久我们的解析站 <span>花点时间了解一下我们</span><small>（阅读大概两分钟）</small></h2>
+    <div class="story-track" tabindex="0" role="group" aria-label="左右滑动或按方向键翻页">
+      <div class="story-page" role="group" aria-label="第 1 段，共 4 段">
+        <img src="/intro/rossi.webp" width="960" height="540" loading="lazy" decoding="async" alt="洛茜皮肤宣传图">
+        <div>
+          <h3>无需登录，直接解析</h3>
+          <p>目前，我们所有的解析站都向大家开放。复制公开作品的分享链接，粘贴到输入框，点击解析按钮就可以了，无需注册或登录。</p>
+        </div>
+      </div>
+      <div class="story-page" role="group" aria-label="第 2 段，共 4 段">
+        <img src="/intro/dark.webp" width="960" height="540" loading="lazy" decoding="async" alt="深色皮肤宣传图">
+        <div>
+          <h3>每人每天，所有站共享 30 次解析机会</h3>
+          <p><strong class="story-holiday">圣诞活动期间，全站不限次。</strong>平日里，如果你在抖音站用了 8 次，在小红书站用了 2 次，当天就还剩 20 次，可以在任意解析站使用。</p>
+        </div>
+      </div>
+      <div class="story-page" role="group" aria-label="第 3 段，共 4 段">
+        <img src="/intro/closure.webp" width="960" height="540" loading="lazy" decoding="async" alt="可露希尔皮肤宣传图">
+        <div>
+          <h3>四款皮肤，随心切换</h3>
+          <p>喜欢海边的阳光，可以选「洛茜」。想换个氛围，试试「可露希尔」。偏爱简洁的界面？页面下方还有「深色」和「浅色」可选。</p>
+        </div>
+      </div>
+      <div class="story-page" role="group" aria-label="第 4 段，共 4 段">
+        <img src="/intro/paper.webp" width="960" height="540" loading="lazy" decoding="async" alt="浅色皮肤宣传图">
+        <div>
+          <h3>下一款皮肤，你想看到什么？</h3>
+          <p>想要更多皮肤，欢迎点击「<button type="button" class="story-feedback">在线反馈</button>」与我们联系。告诉我们你喜欢的颜色、角色或场景，也可以说说你希望保留哪些细节。</p>
+        </div>
+      </div>
+    </div>
+    <div class="story-nav">
+      <span class="story-count" aria-live="polite" aria-atomic="true">1 / 4</span>
+      <span class="story-hint">左滑下一段</span>
+      <button class="story-arrow" type="button" aria-label="上一段" disabled>←</button>
+      <button class="story-arrow" type="button" aria-label="下一段">→</button>
+    </div>
+  </section>
+
+
+  <section class="jx-steps" aria-label="使用步骤">
+    <ol>
+      <li>
+        <span class="jx-step-no">01</span>
+        <div>
+          <div class="jx-step-t">复制链接</div>
+          <div class="jx-step-d">在 Threads 里点分享，选复制链接</div>
+        </div>
+      </li>
+      <li>
+        <span class="jx-step-no">02</span>
+        <div>
+          <div class="jx-step-t">粘贴解析</div>
+          <div class="jx-step-d">贴到上面的输入框，点开始解析</div>
+        </div>
+      </li>
+      <li>
+        <span class="jx-step-no">03</span>
+        <div>
+          <div class="jx-step-t">保存作品</div>
+          <div class="jx-step-d">预览作品，点下载按钮保存视频或图片</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <fieldset id="skins">
+    <legend>切换显示皮肤</legend>
+    <div class="skin-options">
+      <label><input type="radio" name="skin" value="rossi"><span>洛茜</span></label>
+      <label><input type="radio" name="skin" value="closure"><span>可露希尔</span></label>
+      <label><input type="radio" name="skin" value="dark"><span>深色</span></label>
+      <label><input type="radio" name="skin" value="paper"><span>浅色</span></label>
+    </div>
+    <a class="skin-credit" href="https://prts.wiki/w/可露希尔" target="_blank" rel="noopener noreferrer">《明日方舟》可露希尔 · 画师 Liyu黎 ↗</a>
+  </fieldset>
+  <div class="display-settings">
+    <label id="petSetting" hidden><input type="checkbox" id="showPet" checked> 显示桌宠</label>
+    <label id="holidaySetting" hidden><input type="checkbox" id="showHolidayEffects"> 显示节日特效</label>
+  </div>
+</div>
+<script defer src="/pet-chat.js?v=pet5" data-site="threads" data-input="urlInput"></script>
+</body>
+</html>
