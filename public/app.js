@@ -177,7 +177,7 @@ parseButton.onclick = () => {
   const link = threadsLink(input.value);
   if (!link) {
     input.focus();
-    return error('请粘贴 Threads 公开帖子或 Reels 的完整链接。');
+    return error('请粘贴 Threads 公开帖子或视频的完整链接。');
   }
   clearPreview();
   const op = globalThis.JxParseFetch?.begin?.(link.url);

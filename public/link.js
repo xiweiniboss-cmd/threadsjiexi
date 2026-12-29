@@ -5,7 +5,7 @@ export function threadsLink(text) {
     try { u = new URL(raw.replace(/[)!?,.;}\]\u3002\uff0c\uff01\uff1f]+$/, '')); } catch { continue; }
     if (!/^(?:(?:www|m)\.)?threads\.(?:net|com)$/.test(u.hostname) ||
         u.protocol !== 'https:' || u.username || u.password || u.port) continue;
-    const postMatch = u.pathname.match(/^\/@([\w.]{1,30})\/post\/([\w-]{5,40})(?:\/media)?\/?$/);
+    const postMatch = u.pathname.match(/^\/@([\w.]{1,30})\/post\/([\w-]{5,40})(?:\/(?:media|embed))?\/?$/);
     if (postMatch) {
       return {
         code: postMatch[2],

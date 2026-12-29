@@ -22,7 +22,7 @@ export async function prepareFile(path, video, signal, progress) {
         return true;
       }
     });
-    const filename = 'ins_' + Date.now() + '.' + ext;
+    const filename = 'threads_' + Date.now() + '.' + ext;
     if (!blob) return {href, filename, total:0};
     return {file:new File([blob], filename, {type:blob.type}), filename, total:blob.size};
   }
@@ -30,7 +30,7 @@ export async function prepareFile(path, video, signal, progress) {
   const type = res.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
   const ext = extensions.get(type);
   let total = Number(res.headers.get('Content-Length'));
-  const filename = 'ins_' + Date.now() + '.' + ext;
+  const filename = 'threads_' + Date.now() + '.' + ext;
   // 预览可以是分段数据，保存只接受完整响应。
   if (res.status !== 200 || res.headers.has('Content-Range') || !ext ||
       video !== type.startsWith('video/') || !res.body ||

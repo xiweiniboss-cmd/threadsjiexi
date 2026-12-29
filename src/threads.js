@@ -149,7 +149,7 @@ function extractMetaFallback(html) {
   const hasVideo = items.size > 0;
   for (const m of html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["'][^>]*>/gi)) {
     const u = decodeHtmlAttr(m[1]);
-    if (!/static\.cdninstagram\.com|rsrc\.php/i.test(u)) add(u, hasVideo ? 'cover' : 'image');
+    if (!/static\.cdninstagram\.com|rsrc\.php|t51\.2885-19|\/s(?:150x150|320x320)\//i.test(u)) add(u, hasVideo ? 'cover' : 'image');
   }
   const descMatch = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i);
   const title = descMatch ? decodeHtmlAttr(descMatch[1]).slice(0, 200) : '';
@@ -224,7 +224,7 @@ export async function parse(link, send = fetch) {
       await res.body?.cancel().catch(() => {});
       if (!loc) throw new Error('upstream unavailable');
       currentUrl = new URL(loc, currentUrl).href;
-      const m = currentUrl.match(/\/post\/([\w-]{5,40})/);
+      const m = currentUrl.match(/\/(?:post|t)\/([\w-]{5,40})/);
       if (m) targetCode = m[1];
       continue;
     }
