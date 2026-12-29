@@ -91,7 +91,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-left: 20px;
+  margin-left: auto;
 }
 [data-skin="rossi"] .coast-nav small { display: none; }
 [data-skin="rossi"] button[id^="coast"] {
@@ -229,7 +229,7 @@
 [data-skin="rossi"] :is(#clChatWrap,#feedback) .cl-backdrop { background: #10386161; }
 @media (max-width: 1000px) {
   :root[data-skin="rossi"] { --edge: 4vw; }
-  [data-skin="rossi"] .coast-nav { margin-left: 8px; }
+  [data-skin="rossi"] .coast-nav { margin-left: auto; }
   [data-skin="rossi"] .coast-nav button[id] { padding-inline: 8px; }
   [data-skin="rossi"] .coast-main { width: 51vw; }
   [data-skin="rossi"] .coast-hero h1 { font-size: 5.7vw; }

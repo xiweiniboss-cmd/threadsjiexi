@@ -810,7 +810,7 @@
 }
 [data-skin="rossi"] .coast-nav {
   gap: 9px;
-  margin-left: 18px;
+  margin-left: auto;
 }
 [data-skin="rossi"] .coast-main {
   width: min(48vw, 600px);
