@@ -1,11 +1,11 @@
 import { createBlocklist } from './blocklist.js';
 import { logParse } from './parse-log.js';
-import { DurableObject } from 'cloudflare:workers';
 import { threadsLink } from '../public/link.js';
 import { ipLimitKey } from './ip.js';
 import { parse, mediaURL } from './threads.js';
 import { signFiles, verifyFile } from './file-token.js';
 import { createLiveChat } from './live-chat.js';
+import { createD1Quota } from './quota-d1.js';
 
 const checkBlocklist = createBlocklist();
 const chat = createLiveChat('threads', {checkBlocklist});
@@ -14,99 +14,8 @@ function isBlocked(request, env) {
   return checkBlocklist(env.PARSE_DB, headers.get('CF-Connecting-IP'),
     headers.get('X-Device-Id')?.slice(0,36), headers.get('X-Device-Fp'));
 }
-const day = t => Math.floor((t + 8*3600000) / 86400000);
-const limit = 30;
-function christmasUnlimited(d) {
-  return d >= day(Date.parse('2026-12-25T00:00:00+08:00')) &&
-         d < day(Date.parse('2027-01-02T00:00:00+08:00'));
-}
 const reply = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store'}});
 const fail = (error, status) => reply({error}, status);
-
-// 一个站点共用一个实例。同步 SQLite 操作在请求间不会交错。
-export class Quota extends DurableObject {
-  constructor(ctx, env) {
-    super(ctx, env);
-    this.sql = ctx.storage.sql;
-    this.sql.exec('CREATE TABLE IF NOT EXISTS counters(id TEXT PRIMARY KEY, d INTEGER, n INTEGER, last INTEGER)');
-    this.sql.exec('CREATE TABLE IF NOT EXISTS holds(token TEXT PRIMARY KEY, ip TEXT NOT NULL, d INTEGER NOT NULL)');
-    this.sql.exec('CREATE INDEX IF NOT EXISTS holds_day_ip ON holds(d,ip)');
-    this.sql.exec('CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, url TEXT, expires INTEGER)');
-    this.sql.exec('CREATE INDEX IF NOT EXISTS counters_day ON counters(d)');
-    this.sql.exec('CREATE INDEX IF NOT EXISTS files_expires ON files(expires)');
-  }
-  count(id, d) {
-    const row = this.sql.exec('SELECT * FROM counters WHERE id=?', id).toArray()[0];
-    return { n: row?.d === d ? row.n : 0, last: row?.last || 0 };
-  }
-  pending(ip, d) {
-    return this.sql.exec('SELECT COUNT(*) AS n FROM holds WHERE d=? AND ip=?',d,ip).one().n;
-  }
-  status(ip) {
-    const d = day(Date.now());
-    // 旧库可能已有超额记录，保留原始计数。
-    const available = limit - this.count(ip,d).n - this.pending(ip,d);
-    return {...(christmasUnlimited(d) ? {unlimited:true} : {}), remaining: Math.max(0,available), total: this.count('total', 0).n};
-  }
-  reserve(ip,refresh=false) {
-    return this.ctx.storage.transactionSync(() => {
-      const now = Date.now(), d = day(now);
-      const site = this.count('site', d), user = this.count(ip, d);
-      const cap = Number(this.env.DAILY_SITE_LIMIT);
-      if (!Number.isSafeInteger(cap) || site.n >= cap) return {error:'本站今日额度已用完，请明天再来。'};
-      if (!refresh && !christmasUnlimited(d) && user.n >= limit) return {error:'今日解析次数已用完，请明天再来。'};
-      const wait = Math.ceil((user.last + 60000 - now)/1000);
-      if (!refresh && wait > 0) return {error:'请在 ' + wait + ' 秒后再试。'};
-      if (!refresh && !christmasUnlimited(d) && user.n + this.pending(ip,d) >= limit) return {error:'解析处理中，请稍后再试。'};
-      const token = crypto.randomUUID();
-      this.sql.exec('INSERT INTO holds VALUES(?,?,?)',token,ip,d);
-      this.sql.exec('INSERT OR REPLACE INTO counters VALUES(?,?,?,?),(?,?,?,?)',
-        'site',d,site.n+1,now,ip,d,user.n,refresh ? user.last : now);
-      // 保留昨日预留以接收跨日结果。未知结果不在当日按超时释放。
-      this.sql.exec('DELETE FROM holds WHERE d<?',d-1);
-      this.sql.exec("DELETE FROM counters WHERE id!='total' AND d<?", d-1);
-      this.sql.exec('DELETE FROM files WHERE expires <= ?',now);
-      return {token};
-    });
-  }
-  release(ip, token, unspent = false) {
-    this.ctx.storage.transactionSync(() => {
-      const hold = this.sql.exec('DELETE FROM holds WHERE token=? AND ip=? RETURNING d',token,ip).toArray()[0];
-      // Only a local rejection before fetch refunds the matching day's reservation.
-      if (hold && unspent) this.sql.exec("UPDATE counters SET n=n-1 WHERE id='site' AND d=? AND n>0",hold.d);
-    });
-  }
-  async success(ip, token, items,refresh=false) {
-    const expires = Date.now()+1800000;
-    this.ctx.storage.transactionSync(() => {
-      const hold = this.sql.exec('DELETE FROM holds WHERE token=? AND ip=? AND d>=? RETURNING d',
-        token,ip,day(Date.now())-1).toArray()[0];
-      if (!hold) throw new Error('Invalid or settled reservation');
-      // 新日已有准入时，旧日回写只增加累计成功数。
-      if(!refresh) this.sql.exec("UPDATE counters SET n=n+1 WHERE id=? AND d=?",ip,hold.d);
-      if(!refresh) this.sql.exec("INSERT OR REPLACE INTO counters VALUES('total',0,?,0)",this.count('total',0).n+1);
-      for (const item of items) {
-        item.id = crypto.randomUUID();
-        this.sql.exec('INSERT INTO files VALUES(?,?,?)',item.id,item.url,expires);
-      }
-    });
-    // During rollout, calls from older Workers can still insert UUID records.
-    if (items.length) {
-      const alarm = await this.ctx.storage.getAlarm();
-      const next = this.sql.exec('SELECT MIN(expires) AS t FROM files').one().t;
-      if (next && (alarm == null || next < alarm)) await this.ctx.storage.setAlarm(next);
-    }
-    return {items, ...this.status(ip)};
-  }
-  async alarm() {
-    this.sql.exec('DELETE FROM files WHERE expires <= ?', Date.now());
-    const next = this.sql.exec('SELECT MIN(expires) AS t FROM files').one().t;
-    if (next) await this.ctx.storage.setAlarm(next);
-  }
-  lookup(id) {
-    return this.sql.exec('SELECT url FROM files WHERE id=? AND expires>?',id,Date.now()).toArray()[0]?.url || null;
-  }
-}
 
 async function download(request, target, save) {
   const url = mediaURL(target);
@@ -181,7 +90,7 @@ async function handle(request, env, ctx) {
   if (!ip) return fail('无法确认客户端地址，请稍后再试。',503);
   if (u.pathname.startsWith('/api/file/') && request.method === 'GET') {
     const id = u.pathname.slice('/api/file/'.length);
-    const target = /^[a-f0-9-]{36}$/.test(id)
+    const target = env.QUOTA && /^[a-f0-9-]{36}$/.test(id)
       ? await env.QUOTA.getByName('threadsjiexi').lookup(id)
       : await verifyFile(env, u.origin, id);
     if (target && await isBlocked(request,env)) return fail('访问受限。',403);
@@ -190,13 +99,13 @@ async function handle(request, env, ctx) {
     if (!response.ok) return new Response((await response.json()).error, {status:response.status,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
     return response;
   }
-  const quota = env.QUOTA.getByName('threadsjiexi');
+  const quota = env.QUOTA ? env.QUOTA.getByName('threadsjiexi') : createD1Quota(env.PARSE_DB, env);
   const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip));
   const client = btoa(String.fromCharCode(...new Uint8Array(digest)));
   const siteKey = env.TURNSTILE_SITE_KEY || '';
   // 与其他解析站一致：人机验证 fail-closed，两个 Turnstile 密钥没配齐就拒绝解析。
   const verified = !!siteKey && !!env.TURNSTILE_SECRET_KEY;
-  const ready = !!env.THREADS_FILE_SECRET && verified;
+  const ready = !!env.THREADS_FILE_SECRET && verified && !!(env.QUOTA || env.PARSE_DB?.prepare);
   if (u.pathname === '/api/status' && request.method === 'GET') {
     return reply({...await quota.status(client), siteKey, ready});
   }

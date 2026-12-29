@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler pages dev public",
     "test": "node --test",
-    "build": "wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "build": "wrangler pages functions build functions --outfile=.wrangler/pages-worker.js",
+    "deploy": "wrangler pages deploy public"
   },
   "devDependencies": {
     "miniflare": "4.20260730.0",
