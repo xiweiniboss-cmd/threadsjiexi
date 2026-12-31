@@ -3,6 +3,8 @@ compatibility_date = "2026-03-01"
 pages_build_output_dir = "public"
 
 [vars]
+# Public widget ID. TURNSTILE_SECRET_KEY stays in Cloudflare Pages secrets.
+TURNSTILE_SITE_KEY = "0x4AAAAAAHH507rFjKmu5uQ6"
 DAILY_SITE_LIMIT = "500"
 THREADS_PARSE_LOG = "1"
 

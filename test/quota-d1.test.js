@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { unstable_readConfig } from 'wrangler';
 import { DatabaseSync } from 'node:sqlite';
 import { createD1Quota } from '../src/quota-d1.js';
 import { onRequest } from '../functions/api/[[path]].js';
@@ -63,10 +65,12 @@ test('createD1Quota: status, reserve, release, success and cooldown', async (t) 
 
 test('Pages Function onRequest routes /api/status, /api/turnstile-key, and /api/parse fail-closed', async () => {
   const db = createMockD1();
+  // The deployment must carry the public widget ID for the UI to become ready.
+  const { vars } = unstable_readConfig({ config: fileURLToPath(new URL('../wrangler.toml', import.meta.url)) });
   const env = {
     PARSE_DB: db,
     DAILY_SITE_LIMIT: '500',
-    TURNSTILE_SITE_KEY: '0x4AAAAAAHH507rFjKmu5uQ6',
+    TURNSTILE_SITE_KEY: vars.TURNSTILE_SITE_KEY,
     TURNSTILE_SECRET_KEY: 'test-secret',
     THREADS_FILE_SECRET: 'test-file-secret',
   };
