@@ -1,5 +1,5 @@
 export function threadsLink(text) {
-  const links = String(text || '').match(/https?:\/\/[^\s"'<>，。！？、]+/gi) || [];
+  const links = String(text || '').match(/https?:\/\/[^\s"'<>/?#]+(?:[/?#][^\s"'<>，。；：？！）、】」』》〉”’…]*)?/gi) || [];
   for (const raw of links) {
     let u;
     try { u = new URL(raw.replace(/[)!?,.;}\]\u3002\uff0c\uff01\uff1f]+$/, '')); } catch { continue; }
