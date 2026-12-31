@@ -125,3 +125,26 @@ test('parse follows valid Threads redirects and rejects off-domain redirects', a
     /invalid redirect target/
   );
 });
+
+test('signed media refuses an encoded or mismatched partial response', async t => {
+  const { default: worker } = await import('../src/worker.js');
+  const env = { THREADS_FILE_SECRET: 'local-only-fixture' };
+  const origin = 'https://site.test';
+  const [file] = await signFiles(env, origin, [{ type:'video', url:'https://scontent.cdninstagram.com/v/a.mp4' }]);
+  const read = () => worker.fetch(new Request(origin + '/api/file/' + file.id, {
+    headers:{'CF-Connecting-IP':'192.0.2.50', Range:'bytes=5-8'},
+  }), env, {});
+  const upstream = t.mock.method(globalThis, 'fetch');
+  for (const [headers, status] of [
+    [{ 'Content-Range':'bytes 5-8/9', 'Content-Encoding':'br' }, 502],
+    [{ 'Content-Range':'bytes 1-4/9' }, 502],
+    [{ 'Content-Range':'bytes 5-8/9' }, 206],
+  ]) {
+    upstream.mock.mockImplementation(async () => new Response('data', {
+      status:206, headers:{ 'Content-Type':'video/mp4', ...headers },
+    }));
+    const result = await read();
+    assert.equal(result.status, status);
+    if (status === 206) assert.equal(await result.text(), 'data');
+  }
+});
