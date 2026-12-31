@@ -148,3 +148,11 @@ test('signed media refuses an encoded or mismatched partial response', async t =
     if (status === 206) assert.equal(await result.text(), 'data');
   }
 });
+
+test('分享文案紧贴链接时保留作品地址，完整校验域名', () => {
+  const link = 'https://www.threads.com/@zuck/post/DhBo9uzkuuy';
+  for (const text of ['分享【' + link + '】，点击打开。', '《' + link + '》', '看 ' + link + '；分享']) {
+    assert.equal(threadsLink(text)?.url, link);
+  }
+  assert.equal(threadsLink(link.replace('.com/', '.com。example.org/')), null);
+});
