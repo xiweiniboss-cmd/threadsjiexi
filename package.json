@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler pages dev public",
     "test": "node --test",
-    "build": "wrangler pages functions build functions --outfile=.wrangler/pages-worker.js",
+    "build": "wrangler pages functions build functions --outfile=.wrangler/pages-worker.js --project-directory=. --build-metadata-path=.wrangler/pages-meta.json --output-config-path=.wrangler/routes-config.json --output-routes-path=.wrangler/routes.json --build-output-directory=public",
     "deploy": "wrangler pages deploy public"
   },
   "devDependencies": {
